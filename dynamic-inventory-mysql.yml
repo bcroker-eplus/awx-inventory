@@ -1,0 +1,13 @@
+# Plugin name found in ./inventory_plugins ( Required )
+plugin: mysql-dynamic-inventory
+db_host: "{{ lookup('ansible.builtin.env', 'MYSQL_HOSTNAME') }}"
+db_user: "{{ lookup('ansible.builtin.env', 'MYSQL_USERNAME') }}"
+db_pass: "{{ lookup('ansible.builtin.env', 'MYSQL_PASSWORD') }}"
+db_name: "{{ lookup('ansible.builtin.env', 'MYSQL_DATABASE') }}"
+db_query: |
+  SELECT 
+    host AS ansible_host,
+    vendor AS ansible_group,
+    {{ lookup('ansible.builtin.env', 'MYSQL_TABLE') }}.*
+    FROM {{ lookup('ansible.builtin.env', 'MYSQL_TABLE') }}
+    WHERE enabled; 
